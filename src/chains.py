@@ -10,11 +10,6 @@ from src.database import execute_sql
 # Load environment variables (for GOOGLE_API_KEY)
 load_dotenv()
 
-# Global variable to hold the cached chain
-_cached_chain = None
-BASE_DIR = os.path.dirname(os.path.dirname(__file__))
-MODEL_CACHE_DIR = os.path.join(BASE_DIR, "models")
-
 # Example template for few-shot
 example_prompt = PromptTemplate(
     input_variables=["question", "query"],
@@ -83,12 +78,8 @@ def get_llm():
 
 
 def get_sql_rag_chain():
-    """Builds and returns the cached Text2SQL RAG chain."""
-    global _cached_chain
-    if _cached_chain is not None:
-        return _cached_chain
-
-    print("--- Loading LLM and Building RAG Chain (This happens once) ---")
+    """Builds and returns the Text2SQL RAG chain."""
+    print("--- Loading LLM and Building RAG Chain ---")
     retriever = build_schema_index().as_retriever(search_kwargs={"k": 2})
 
     # SQL Generation Chain
@@ -127,7 +118,7 @@ def get_sql_rag_chain():
             "query_result": query_result,
         }
 
-    _cached_chain = (
+    chain = (
         {"generated_query": sql_chain, "question": RunnablePassthrough()}
         | RunnableLambda(execute_and_format)
         | {
@@ -137,7 +128,7 @@ def get_sql_rag_chain():
         }
     )
 
-    return _cached_chain
+    return chain
 
 
 def run_text2sql(question: str):
