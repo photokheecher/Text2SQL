@@ -22,7 +22,7 @@ A powerful, secure, and intuitive natural language interface for your databases.
 
 ## 🛠️ Technology Stack
 
-- **LLM**: [Google Gemini 2.5 Flash](https://aistudio.google.com/)
+- **LLM**: [Google Gemini 2.5 Flash](https://aistudio.google.com/api-keys)
 - **Framework**: [LangChain](https://www.langchain.com/)
 - **UI**: [Streamlit](https://streamlit.io/)
 - **Vector DB**: [ChromaDB](https://www.trychroma.com/)
@@ -36,7 +36,7 @@ A powerful, secure, and intuitive natural language interface for your databases.
 ### Prerequisites
 
 - Python 3.10 or higher.
-- A **Google Gemini API Key** (Get one for free at [Google AI Studio](https://aistudio.google.com/)).
+- A **Google Gemini API Key** (Get one for free at [Google AI Studio](https://aistudio.google.com/api-keys)).
 
 ### Installation
 
