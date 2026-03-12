@@ -1,0 +1,14 @@
+PyYAML
+chromadb
+faker
+langchain
+langchain-chroma
+langchain-community
+langchain-google-genai
+langchain-huggingface
+python-dateutil
+python-dotenv
+sentence-transformers
+sqlalchemy
+streamlit
+watchdog

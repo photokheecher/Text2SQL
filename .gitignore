@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+chroma_db/
+entity_db/
+data/chroma_db/
+data/entity_db/
+models/
+.ipynb_checkpoints/
+.env
+.ruff_cache/
