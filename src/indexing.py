@@ -3,7 +3,6 @@ import os
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
-from src.database import execute_sql
 
 # Paths
 BASE_DIR = os.path.dirname(os.path.dirname(__file__))

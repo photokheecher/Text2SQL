@@ -54,6 +54,9 @@ for message in st.session_state.messages:
         if "sql" in message:
             with st.expander("Show Generated SQL"):
                 st.code(message["sql"], language="sql")
+        if "data" in message and message["data"]:
+            with st.expander("Show Result Table"):
+                st.dataframe(message["data"])
 
 # Chat Input
 if prompt := st.chat_input("What would you like to know?"):
@@ -75,8 +78,17 @@ if prompt := st.chat_input("What would you like to know?"):
                 with st.expander("Show Generated SQL"):
                     st.code(sql, language="sql")
 
+                if result.get("raw_data"):
+                    with st.expander("Show Result Table"):
+                        st.dataframe(result["raw_data"])
+
                 st.session_state.messages.append(
-                    {"role": "assistant", "content": answer, "sql": sql}
+                    {
+                        "role": "assistant",
+                        "content": answer,
+                        "sql": sql,
+                        "data": result.get("raw_data"),
+                    }
                 )
             except Exception as e:
                 st.error(f"Error: {str(e)}")

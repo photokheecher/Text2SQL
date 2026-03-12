@@ -1,4 +1,3 @@
-import os
 from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import FewShotPromptTemplate, PromptTemplate
@@ -56,11 +55,17 @@ Guidelines:
 )
 # Answer Generator Prompt
 ANSWER_PROMPT_TEMPLATE = """
-As a helpful data assistant, provide a concise natural language summary of the following database results.
+As a helpful data assistant, provide a concise and professionally formatted natural language summary of the following database results.
 
 Question: {question}
 SQL Query Used: {generated_query}
 Query Result: {query_result}
+
+Guidelines for your summary:
+- Use Markdown for better readability (e.g., **bold** key values, bullet points for lists).
+- If the result contains multiple rows, use a bulleted list or a Markdown table if appropriate.
+- Be precise and do not mention technical details like SQL syntax in your natural language answer.
+- If no results are found, state that clearly and politely.
 
 Your Summary:
 """
@@ -92,10 +97,7 @@ def get_sql_rag_chain():
         | get_llm()
         | StrOutputParser()
         | RunnableLambda(
-            lambda x: x.strip()
-            .replace("```sql", "")
-            .replace("```", "")
-            .split(";")[0]
+            lambda x: x.strip().replace("```sql", "").replace("```", "").split(";")[0]
             + ";"
         )
     )
@@ -109,13 +111,16 @@ def get_sql_rag_chain():
         try:
             results = execute_sql(query)
             query_result = "\n".join(str(row) for row in results)
+            raw_data = [dict(row._mapping) for row in results]
         except Exception as e:
             query_result = f"Error executing SQL: {str(e)}"
+            raw_data = []
 
         return {
             "question": question,
             "generated_query": query,
             "query_result": query_result,
+            "raw_data": raw_data,
         }
 
     chain = (
@@ -125,6 +130,7 @@ def get_sql_rag_chain():
             "answer": answer_prompt | get_llm() | StrOutputParser(),
             "sql": lambda x: x["generated_query"],
             "results": lambda x: x["query_result"],
+            "raw_results": lambda x: x.get("raw_data", []),
         }
     )
 
@@ -144,4 +150,5 @@ def run_text2sql(question: str):
         "answer": result["answer"],
         "generated_sql": result["sql"],
         "query_results": result["results"],
+        "raw_data": result["raw_results"],
     }
