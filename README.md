@@ -1,6 +1,6 @@
 # 🧠 Smart Text-to-SQL Assistant
 
-A powerful, secure, and intuitive natural language interface for your databases. This application uses **Google Gemini 2.0 Flash** and **Retrieval-Augmented Generation (RAG)** to translate plain English questions into optimized SQLite queries.
+A powerful, secure, and intuitive natural language interface for your databases. This application uses **Google Gemini 2.5 Flash** and **Retrieval-Augmented Generation (RAG)** to translate plain English questions into optimized SQLite queries.
 
 ---
 
@@ -22,7 +22,7 @@ A powerful, secure, and intuitive natural language interface for your databases.
 
 ## 🛠️ Technology Stack
 
-- **LLM**: [Google Gemini 2.0 Flash](https://aistudio.google.com/)
+- **LLM**: [Google Gemini 2.5 Flash](https://aistudio.google.com/)
 - **Framework**: [LangChain](https://www.langchain.com/)
 - **UI**: [Streamlit](https://streamlit.io/)
 - **Vector DB**: [ChromaDB](https://www.trychroma.com/)
